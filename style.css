@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Sacramento&family=Quicksand:wght@400;700&display=swap');
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: #0d011c;
+    color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at center, #1a0836 0%, #0d011c 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.05"><path d="M50 85L45 75L55 75Z" fill="%238a0505"/><path d="M50 15L45 25L55 25Z" fill="%238a0505"/><path d="M85 50L75 45L75 55Z" fill="%238a0505"/><path d="M15 50L25 45L25 55Z" fill="%238a0505"/></svg>');
+    background-size: 80px, 20px;
+}
+
+.container {
+    background-color: rgba(18, 10, 28, 0.8);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255, 105, 180, 0.2);
+    max-width: 800px;
+    text-align: center;
+    animation: fadeIn 1.5s ease-out;
+    border: 2px solid #ff69b4;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    font-family: 'Sacramento', cursive;
+    color: #ff99cc;
+    font-size: 4.5em;
+    margin-bottom: 10px;
+    text-shadow: 0 0 8px rgba(255, 153, 204, 0.7);
+    animation: pulseText 2s infinite alternate;
+}
+
+@keyframes pulseText {
+    from { text-shadow: 0 0 8px rgba(255, 153, 204, 0.7); }
+    to { text-shadow: 0 0 15px rgba(255, 153, 204, 1), 0 0 25px rgba(255, 153, 204, 0.5); }
+}
+
+header h2 {
+    color: #d8bfd8;
+    font-size: 1.8em;
+    margin-top: 0;
+}
+
+.dedicatoria {
+    margin: 30px 0;
+    line-height: 1.9;
+    font-size: 1.1em;
+}
+
+.dedicatoria p {
+    color: #f5e0e0;
+}
+
+.dedicatoria h3, .fotos h3, .video-container h3 {
+    font-family: 'Sacramento', cursive;
+    color: #ff99cc;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    animation: pulseText 2s infinite alternate;
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.galeria img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    border: 2px solid #ff99cc;
+    cursor: pointer;
+}
+
+.galeria img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(255, 105, 180, 0.5);
+}
+
+footer {
+    margin-top: 40px;
+    font-size: 0.9em;
+    color: #999;
+}
+
+.heart {
+    color: #ff69b4;
+    font-size: 1.2em;
+    margin-left: 5px;
+    animation: heartbeat 1.5s infinite;
+    display: inline-block;
+}
+
+.piada {
+    font-style: italic;
+    color: #ffdddd;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background-color: rgba(255, 105, 180, 0.1);
+    border-left: 5px solid #ff69b4;
+    border-radius: 8px;
+}
+
+/* Estilos para o botão de play */
+#playButton {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+#playButton:hover {
+    background-color: #ff85c2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+}
+
+#playButton:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(255, 105, 180, 0.3);
+}
+
+/* Efeito de coração no botão de play */
+#playButton::before {
+    content: '💖';
+    position: absolute;
+    font-size: 2.5em;
+    opacity: 0;
+    transition: all 0.5s ease-out;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+#playButton:hover::before {
+    opacity: 1;
+    transform: translate(-50%, -150%) scale(1.2);
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+/* Estilos da lightbox */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.lightbox-content {
+    max-width: 90%;
+    max-height: 90%;
+    display: block;
+}
+
+.close, .prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 1001;
+    transform: translateY(-50%);
+}
+
+.close {
+    top: 20px;
+    right: 35px;
+    font-size: 30px;
+}
+
+.prev {
+    left: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.next {
+    right: 0;
+    border-radius: 3px 0 0 3px;
+}
+
+.prev:hover, .next:hover, .close:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Estilos do novo botão para o vídeo */
+.video-link-button {
+    background-color: #ff69b4;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.video-link-button:hover {
+    background-color: #ff85c2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.6);
+}
+
+.video-link-button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(255, 105, 180, 0.3);
+}
+
+.video-link-button {
+    animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
